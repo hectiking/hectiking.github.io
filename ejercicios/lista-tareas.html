@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lista de tareas — hectiking</title>
+  <meta name="description" content="Ejercicio de JavaScript: una lista de tareas con filtros, borrado y persistencia en localStorage.">
+  <meta name="author" content="hectiking">
+  <meta name="theme-color" content="#f2f4f1">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/ejercicios.css">
+  <script src="../assets/lista-tareas.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="hectiking, volver al portafolio">hectiking<span aria-hidden="true">.</span></a>
+      <nav class="site-nav" aria-label="Navegación del ejercicio">
+        <a href="../index.html#proyectos">Volver al portafolio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="exercise-main" tabindex="-1">
+    <div class="container exercise-container">
+      <div class="exercise-intro">
+        <p class="exercise-kicker">Ejercicio · JavaScript</p>
+        <h1>Lista de tareas</h1>
+        <p class="exercise-lede">Añade pendientes, márcalos como completados y filtra lo que queda por hacer. Tus tareas se guardan en este navegador.</p>
+      </div>
+
+      <section class="tool" aria-labelledby="task-tool-title">
+        <div class="tool-head">
+          <h2 id="task-tool-title">Pendientes</h2>
+          <span class="tool-hint">Se guarda automáticamente</span>
+        </div>
+
+        <form class="task-form" id="task-form" novalidate>
+          <label class="sr-only" for="task-input">Nueva tarea</label>
+          <input
+            class="text-input"
+            id="task-input"
+            name="task"
+            type="text"
+            placeholder="¿Qué hay que hacer?"
+            maxlength="120"
+            autocomplete="off"
+            required
+          >
+          <button class="button" type="submit">Añadir tarea</button>
+        </form>
+
+        <p class="form-message" id="task-message" role="status" aria-live="polite"></p>
+
+        <div class="task-toolbar">
+          <div class="filter-group" role="group" aria-label="Filtrar tareas">
+            <button class="filter-button" type="button" data-filter="all" aria-pressed="true">Todas</button>
+            <button class="filter-button" type="button" data-filter="active" aria-pressed="false">Activas</button>
+            <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">Completadas</button>
+          </div>
+          <span class="task-count" id="task-count">0 tareas</span>
+        </div>
+
+        <ul class="task-list" id="task-list" aria-label="Lista de tareas"></ul>
+        <p class="empty-state" id="task-empty">Todavía no hay tareas. Añade la primera arriba.</p>
+
+        <div class="task-footer">
+          <p class="task-note">Los datos solo viven en este navegador.</p>
+          <button class="clear-button" id="clear-completed" type="button" hidden>Limpiar completadas</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>hectiking · 2026</p>
+      <p>Ejercicio de JavaScript.</p>
+      <a href="../index.html">Volver al inicio <span aria-hidden="true">←</span></a>
+    </div>
+  </footer>
+</body>
+</html>

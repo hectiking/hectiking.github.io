@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora de propinas — hectiking</title>
+  <meta name="description" content="Ejercicio de JavaScript: calcula la propina, el total y lo que paga cada persona. Importes en CUP.">
+  <meta name="author" content="hectiking">
+  <meta name="theme-color" content="#f2f4f1">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/ejercicios.css">
+  <script src="../assets/calculadora-propinas.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="hectiking, volver al portafolio">hectiking<span aria-hidden="true">.</span></a>
+      <nav class="site-nav" aria-label="Navegación del ejercicio">
+        <a href="../index.html#proyectos">Volver al portafolio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="exercise-main" tabindex="-1">
+    <div class="container exercise-container">
+      <div class="exercise-intro">
+        <p class="exercise-kicker">Ejercicio · JavaScript</p>
+        <h1>Calculadora de propinas</h1>
+        <p class="exercise-lede">Calcula cuánto dejar de propina, el total y lo que paga cada persona. Los importes se muestran en CUP.</p>
+      </div>
+
+      <section class="tool" aria-labelledby="tip-tool-title">
+        <div class="tool-head">
+          <h2 id="tip-tool-title">Cuenta</h2>
+          <span class="tool-hint">Cálculo en vivo</span>
+        </div>
+
+        <div class="tip-layout">
+          <form class="tip-form" id="tip-form" novalidate>
+            <div class="tip-field">
+              <label for="bill">Importe de la cuenta</label>
+              <div class="money-field">
+                <span class="money-prefix" aria-hidden="true">CUP</span>
+                <input
+                  class="money-input"
+                  id="bill"
+                  name="bill"
+                  type="number"
+                  inputmode="decimal"
+                  min="0"
+                  step="0.01"
+                  placeholder="0.00"
+                  autocomplete="off"
+                >
+              </div>
+            </div>
+
+            <div class="tip-field">
+              <div class="range-head">
+                <label for="tip">Propina</label>
+                <output id="tip-output" for="tip">15 %</output>
+              </div>
+              <input class="tip-range" id="tip" name="tip" type="range" min="0" max="30" step="1" value="15">
+              <div class="preset-row" role="group" aria-label="Porcentajes rápidos">
+                <button class="filter-button" type="button" data-tip="10" aria-pressed="false">10 %</button>
+                <button class="filter-button" type="button" data-tip="15" aria-pressed="true">15 %</button>
+                <button class="filter-button" type="button" data-tip="20" aria-pressed="false">20 %</button>
+              </div>
+            </div>
+
+            <div class="tip-field">
+              <label for="people">Personas</label>
+              <input class="text-input" id="people" name="people" type="number" inputmode="numeric" min="1" max="50" step="1" value="2">
+            </div>
+
+            <button class="button tip-submit" type="submit">Calcular propina</button>
+          </form>
+
+          <div class="tip-results">
+            <p class="result-label">Por persona</p>
+            <p class="result-primary" id="per-person" aria-live="polite" aria-atomic="true">CUP 0,00</p>
+
+            <div class="result-row">
+              <span class="result-label">Propina</span>
+              <span class="result-value" id="tip-amount">CUP 0,00</span>
+            </div>
+            <div class="result-row">
+              <span class="result-label">Total con propina</span>
+              <span class="result-value" id="tip-total">CUP 0,00</span>
+            </div>
+            <div class="result-row">
+              <span class="result-label">Personas</span>
+              <span class="result-value" id="people-result">2</span>
+            </div>
+
+            <button class="reset-button" id="reset-tip" type="button">Restablecer</button>
+          </div>
+        </div>
+
+        <p class="tool-note">La propina se calcula sobre el importe de la cuenta. Si el importe está vacío, el resultado es cero.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>hectiking · 2026</p>
+      <p>Ejercicio de JavaScript.</p>
+      <a href="../index.html">Volver al inicio <span aria-hidden="true">←</span></a>
+    </div>
+  </footer>
+</body>
+</html>
