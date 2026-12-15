@@ -23,8 +23,10 @@
         /* Sin almacenamiento: se usa la preferencia del sistema. */
       }
       const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      document.documentElement.dataset.theme =
-        saved === "light" || saved === "dark" ? saved : prefersDark ? "dark" : "light";
+      const theme = saved === "light" || saved === "dark" ? saved : prefersDark ? "dark" : "light";
+      document.documentElement.dataset.theme = theme;
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) themeMeta.setAttribute("content", theme === "dark" ? "#0f151b" : "#f2f4f1");
     })();
   </script>
   <link rel="preload" href="assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
