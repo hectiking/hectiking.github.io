@@ -4,7 +4,9 @@ Portafolio personal estático con mis proyectos, dos ejercicios interactivos y u
 
 [Ver la demo](https://hectiking.github.io/)
 
-![Captura del portafolio de hectiking](assets/preview.png)
+| Tema claro | Tema oscuro |
+| --- | --- |
+| ![Portafolio en tema claro](assets/preview.png) | ![Portafolio en tema oscuro](assets/preview-dark.png) |
 
 ## Qué incluye
 
@@ -12,6 +14,7 @@ Portafolio personal estático con mis proyectos, dos ejercicios interactivos y u
 - Sección de proyectos con dos proyectos y dos ejercicios.
 - **[Lista de tareas](https://hectiking.github.io/ejercicios/lista-tareas.html)**: añadir, completar, filtrar, eliminar y limpiar completadas. Persistencia con `localStorage`.
 - **[Calculadora de propinas](https://hectiking.github.io/ejercicios/calculadora-propinas.html)**: importe, porcentaje ajustable, número de personas, total y pago por persona. Importes en CUP.
+- Selector de apariencia clara u oscura en el header. La elección se guarda y, sin elección previa, se respeta el tema del sistema.
 - Formulario de contacto conectado a Formspree, con validación nativa y estado de envío.
 - Diseño responsive probado en 375 px, 768 px y 1280 px.
 - Accesibilidad básica: HTML semántico, skip link, foco visible, `aria-live` y respeto por `prefers-reduced-motion`.
@@ -41,11 +44,13 @@ portafolio/
 │   ├── ejercicios.css
 │   ├── lista-tareas.js
 │   ├── calculadora-propinas.js
+│   ├── tema.js
 │   ├── fonts/
 │   │   ├── archivo-latin-wght-normal.woff2
 │   │   └── fraunces-latin-full-normal.woff2
 │   ├── favicon.svg
-│   └── preview.png
+│   ├── preview.png
+│   └── preview-dark.png
 ├── .nojekyll
 └── README.md
 ```
@@ -87,4 +92,5 @@ El formulario usa Formspree. Si prefieres escribir directamente, puedes encontra
 
 - Las tareas de la demo se guardan solo en el navegador donde se usan.
 - La calculadora no envía datos: todos los cálculos ocurren en el cliente.
+- El tema elegido se guarda en `hectiking.theme` dentro de `localStorage`.
 - La sección de trabajo puede crecer con nuevos proyectos y ejercicios.

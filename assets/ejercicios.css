@@ -104,7 +104,7 @@
 
 .text-input:focus {
   border-bottom-color: var(--cobalt);
-  background: rgba(31, 63, 209, 0.04);
+  background: var(--focus-bg);
 }
 
 .text-input:focus-visible {
@@ -312,7 +312,7 @@
 .money-field:hover,
 .money-field:focus-within {
   border-bottom-color: var(--cobalt);
-  background: rgba(31, 63, 209, 0.04);
+  background: var(--focus-bg);
 }
 
 .money-prefix {
@@ -375,14 +375,15 @@
 .tip-results {
   display: flex;
   flex-direction: column;
+  border: 1px solid var(--panel-border);
   padding: clamp(1.25rem, 3vw, 2rem);
-  color: var(--paper);
-  background: var(--ink);
+  color: var(--panel-text);
+  background: var(--panel-bg);
 }
 
 .tip-results .result-label {
   margin: 0;
-  color: rgba(242, 244, 241, 0.64);
+  color: var(--panel-muted);
   font-size: 0.76rem;
   font-weight: 500;
   letter-spacing: 0.01em;
@@ -390,7 +391,7 @@
 
 .result-primary {
   margin: 0.35rem 0 1.25rem;
-  color: var(--paper);
+  color: var(--panel-text);
   font-family: var(--font-display);
   font-size: clamp(2.15rem, 5vw, 3.5rem);
   font-weight: 500;
@@ -406,7 +407,7 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 0.75rem 0;
-  border-top: 1px solid rgba(242, 244, 241, 0.18);
+  border-top: 1px solid var(--panel-line);
 }
 
 .result-value {
@@ -420,8 +421,8 @@
   align-self: flex-start;
   margin-top: 1.25rem;
   padding: 0.55rem 0.85rem;
-  border: 1px solid rgba(242, 244, 241, 0.35);
-  color: var(--paper);
+  border: 1px solid var(--panel-border);
+  color: var(--panel-text);
   background: transparent;
   font-size: 0.78rem;
   font-weight: 600;
@@ -432,9 +433,9 @@
 }
 
 .reset-button:hover {
-  border-color: var(--paper);
-  color: var(--ink);
-  background: var(--paper);
+  border-color: var(--panel-text);
+  color: var(--panel-bg);
+  background: var(--panel-text);
 }
 
 .tool-note {
