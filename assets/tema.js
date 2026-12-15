@@ -3,7 +3,7 @@
   const root = document.documentElement;
   const systemMedia = window.matchMedia("(prefers-color-scheme: dark)");
   const themeMeta = document.querySelector('meta[name="theme-color"]');
-  const options = document.querySelectorAll("[data-theme-value]");
+  const toggle = document.querySelector("[data-theme-toggle]");
 
   const savedTheme = () => {
     try {
@@ -23,9 +23,11 @@
       themeMeta.setAttribute("content", theme === "dark" ? "#0f151b" : "#f2f4f1");
     }
 
-    options.forEach((option) => {
-      option.setAttribute("aria-pressed", String(option.dataset.themeValue === theme));
-    });
+    if (toggle) {
+      const next = theme === "dark" ? "claro" : "oscuro";
+      toggle.setAttribute("aria-label", `Cambiar a tema ${next}`);
+      toggle.setAttribute("title", `Cambiar a tema ${next}`);
+    }
   };
 
   const select = (theme, persist = false) => {
@@ -42,11 +44,11 @@
 
   sync(root.dataset.theme === "dark" ? "dark" : "light");
 
-  options.forEach((option) => {
-    option.addEventListener("click", () => {
-      select(option.dataset.themeValue, true);
+  if (toggle) {
+    toggle.addEventListener("click", () => {
+      select(root.dataset.theme === "dark" ? "light" : "dark", true);
     });
-  });
+  }
 
   systemMedia.addEventListener("change", () => {
     if (!savedTheme()) select(systemTheme());

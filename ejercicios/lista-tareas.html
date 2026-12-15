@@ -40,21 +40,16 @@
         <nav class="site-nav" aria-label="Navegación del ejercicio">
           <a href="../index.html#proyectos">Volver al portafolio</a>
         </nav>
-        <div class="theme-switch" role="group" aria-label="Apariencia">
-          <button class="theme-option" type="button" data-theme-value="light" aria-pressed="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
-              <circle cx="12" cy="12" r="4.2"></circle>
-              <path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M18.5 5.5 17 7M7 17l-1.5 1.5"></path>
-            </svg>
-            <span class="theme-option-label">Claro</span>
-          </button>
-          <button class="theme-option" type="button" data-theme-value="dark" aria-pressed="false">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
-            </svg>
-            <span class="theme-option-label">Oscuro</span>
-          </button>
-        </div>
+        <button class="theme-toggle" type="button" data-theme-toggle>
+          <span class="visually-hidden">Cambiar tema</span>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
+          </svg>
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4.2"></circle>
+            <path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M18.5 5.5 17 7M7 17l-1.5 1.5"></path>
+          </svg>
+        </button>
       </div>
     </div>
   </header>
