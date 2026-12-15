@@ -342,6 +342,7 @@ code {
   width: 100%;
   height: auto;
   aspect-ratio: 449 / 555;
+  border-radius: 4px;
 }
 
 .button {
