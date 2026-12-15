@@ -1,4 +1,4 @@
-# hectiking — Portafolio v1
+# hectiking — Portafolio
 
 Portafolio personal estático con mis proyectos, dos ejercicios interactivos y un formulario de contacto. Construido con HTML, CSS y JavaScript, sin paso de build.
 
@@ -81,10 +81,10 @@ GitHub Pages vuelve a publicar automáticamente.
 
 ## Contacto
 
-El formulario usa Formspree. Si prefieres escribir directamente, puedes encontrarme en [GitHub](https://github.com/hectiking).
+El formulario usa Formspree. Si prefieres escribir directamente, puedes encontrarme en [GitHub](https://github.com/hectiking) y [Telegram](https://t.me/hectiking).
 
 ## Notas
 
 - Las tareas de la demo se guardan solo en el navegador donde se usan.
 - La calculadora no envía datos: todos los cálculos ocurren en el cliente.
-- El proyecto está pensado como una v1; la sección de trabajo puede crecer con nuevos proyectos y ejercicios.
+- La sección de trabajo puede crecer con nuevos proyectos y ejercicios.

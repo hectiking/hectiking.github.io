@@ -562,6 +562,13 @@ code {
   margin: 0;
 }
 
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+}
+
 .footer-inner a {
   color: var(--ink);
   font-weight: 600;
