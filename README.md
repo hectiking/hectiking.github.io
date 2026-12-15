@@ -16,6 +16,7 @@ Portafolio personal estático con mi retrato, proyectos, dos ejercicios interact
 - **[Calculadora de propinas](https://hectiking.github.io/ejercicios/calculadora-propinas.html)**: importe, porcentaje ajustable, número de personas, total y pago por persona. Importes en CUP.
 - Botón único de apariencia en el header: negro con luna en tema claro y blanco con sol en oscuro. La elección se guarda y, sin elección previa, se respeta el tema del sistema.
 - Formulario de contacto conectado a Formspree, con validación nativa y estado de envío.
+- SEO básico: `robots.txt`, `sitemap.xml`, URLs canónicas y datos estructurados `Person`/`WebSite`.
 - Diseño responsive probado en 375 px, 768 px y 1280 px.
 - Accesibilidad básica: HTML semántico, skip link, foco visible, `aria-live` y respeto por `prefers-reduced-motion`.
 
@@ -53,6 +54,8 @@ portafolio/
 │   ├── preview.png
 │   └── preview-dark.png
 ├── .nojekyll
+├── robots.txt
+├── sitemap.xml
 └── README.md
 ```
 
