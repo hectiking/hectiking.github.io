@@ -34,6 +34,13 @@
   --cobalt: #1f3fd1;
   --cobalt-dark: #142a96;
   --signal: #d94f2b;
+  --photo-orange: #ff5722;
+  --btn-bg: var(--ink);
+  --btn-text: var(--paper);
+  --btn-border: var(--ink);
+  --btn-hover-bg: var(--photo-orange);
+  --btn-hover-text: #101820;
+  --btn-hover-border: var(--photo-orange);
   --grid-line: rgba(16, 24, 32, 0.035);
   --header-bg: rgba(242, 244, 241, 0.88);
   --hover-bg: rgba(31, 63, 209, 0.045);
@@ -63,6 +70,12 @@
   --cobalt: #7f9bff;
   --cobalt-dark: #a6b8ff;
   --signal: #ff8661;
+  --btn-bg: var(--photo-orange);
+  --btn-text: #101820;
+  --btn-border: var(--photo-orange);
+  --btn-hover-bg: var(--panel-bg);
+  --btn-hover-text: var(--photo-orange);
+  --btn-hover-border: var(--photo-orange);
   --grid-line: rgba(237, 241, 236, 0.04);
   --header-bg: rgba(15, 21, 27, 0.88);
   --hover-bg: rgba(127, 155, 255, 0.08);
@@ -256,17 +269,17 @@ code {
   height: 2.3rem;
   padding: 0;
   border: 0;
-  border-radius: 3px;
-  color: var(--paper);
-  background: var(--ink);
+  border-radius: 4px;
+  color: var(--btn-text);
+  background: var(--btn-bg);
   transition:
     color 160ms var(--ease),
-    background-color 160ms var(--ease),
-    opacity 160ms var(--ease);
+    background-color 160ms var(--ease);
 }
 
 .theme-toggle:hover {
-  opacity: 0.85;
+  color: var(--btn-hover-text);
+  background: var(--btn-hover-bg);
 }
 
 .theme-toggle svg {
@@ -359,9 +372,10 @@ code {
   justify-content: center;
   min-height: 3rem;
   padding: 0.8rem 1.25rem;
-  border: 1px solid var(--ink);
-  color: var(--paper);
-  background: var(--ink);
+  border: 1px solid var(--btn-border);
+  border-radius: 4px;
+  color: var(--btn-text);
+  background: var(--btn-bg);
   font-size: 0.9rem;
   font-weight: 600;
   line-height: 1.2;
@@ -373,14 +387,20 @@ code {
 }
 
 .button:hover {
-  color: var(--white);
-  background: var(--cobalt);
-  border-color: var(--cobalt);
+  color: var(--btn-hover-text);
+  background: var(--btn-hover-bg);
+  border-color: var(--btn-hover-border);
 }
 
 .button:disabled {
   cursor: wait;
   opacity: 0.65;
+}
+
+.button:disabled:hover {
+  color: var(--btn-text);
+  background: var(--btn-bg);
+  border-color: var(--btn-border);
 }
 
 .text-link {
@@ -624,17 +644,6 @@ code {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem 1.25rem;
-}
-
-.button-submit {
-  color: var(--white);
-  background: var(--cobalt);
-  border-color: var(--cobalt);
-}
-
-.button-submit:hover {
-  background: var(--ink);
-  border-color: var(--ink);
 }
 
 .form-status {

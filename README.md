@@ -14,7 +14,8 @@ Portafolio personal estático con mi retrato, proyectos, dos ejercicios interact
 - Sección de proyectos con dos proyectos y dos ejercicios.
 - **[Lista de tareas](https://hectiking.github.io/ejercicios/lista-tareas.html)**: añadir, completar, filtrar, eliminar y limpiar completadas. Persistencia con `localStorage`.
 - **[Calculadora de propinas](https://hectiking.github.io/ejercicios/calculadora-propinas.html)**: importe, porcentaje ajustable, número de personas, total y pago por persona. Importes en CUP.
-- Botón único de apariencia en el header: negro con luna en tema claro y blanco con sol en oscuro. La elección se guarda y, sin elección previa, se respeta el tema del sistema.
+- Botón único de apariencia en el header: negro con luna en tema claro y naranja con sol en oscuro. La elección se guarda y, sin elección previa, se respeta el tema del sistema.
+- Botones sólidos negros con hover naranja (`#ff5722`) y esquinas de 4 px, a juego con el retrato; en tema oscuro pasan a naranja.
 - Formulario de contacto conectado a Formspree, con validación nativa y estado de envío.
 - SEO básico: `robots.txt`, `sitemap.xml`, URLs canónicas y datos estructurados `Person`/`WebSite`.
 - Diseño responsive probado en 375 px, 768 px y 1280 px.
