@@ -332,6 +332,18 @@ code {
   gap: 1.25rem;
 }
 
+.hero-portrait {
+  width: min(100%, 22rem);
+  margin: clamp(2.5rem, 6vw, 4rem) 0 0;
+}
+
+.hero-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 449 / 555;
+}
+
 .button {
   display: inline-flex;
   align-items: center;
@@ -707,6 +719,45 @@ code {
   }
 }
 
+@media (min-width: 48rem) {
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(14rem, 24vw, 18rem);
+    grid-template-areas:
+      "meta meta"
+      "title portrait"
+      "bottom portrait";
+    column-gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  .hero-meta {
+    grid-area: meta;
+  }
+
+  .hero h1 {
+    grid-area: title;
+  }
+
+  .hero-bottom {
+    grid-area: bottom;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .hero-actions {
+    justify-content: flex-start;
+    padding-bottom: 0;
+  }
+
+  .hero-portrait {
+    grid-area: portrait;
+    align-self: center;
+    width: 100%;
+    margin-top: 0;
+  }
+}
+
 @media (min-width: 80rem) {
   .hero {
     padding-top: 6.5rem;
@@ -758,6 +809,17 @@ code {
   }
 
   .hero-meta {
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 22rem) {
+  .nav-external {
+    display: none;
+  }
+
+  .site-nav {
+    gap: 0.5rem;
     font-size: 0.72rem;
   }
 }

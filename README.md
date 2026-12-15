@@ -1,6 +1,6 @@
 # hectiking — Portafolio
 
-Portafolio personal estático con mis proyectos, dos ejercicios interactivos y un formulario de contacto. Construido con HTML, CSS y JavaScript, sin paso de build.
+Portafolio personal estático con mi retrato, proyectos, dos ejercicios interactivos y un formulario de contacto. Construido con HTML, CSS y JavaScript, sin paso de build.
 
 [Ver la demo](https://hectiking.github.io/)
 
@@ -10,7 +10,7 @@ Portafolio personal estático con mis proyectos, dos ejercicios interactivos y u
 
 ## Qué incluye
 
-- Página de inicio con nombre, frase y enlace a GitHub.
+- Página de inicio con nombre, frase, retrato y enlace a GitHub.
 - Sección de proyectos con dos proyectos y dos ejercicios.
 - **[Lista de tareas](https://hectiking.github.io/ejercicios/lista-tareas.html)**: añadir, completar, filtrar, eliminar y limpiar completadas. Persistencia con `localStorage`.
 - **[Calculadora de propinas](https://hectiking.github.io/ejercicios/calculadora-propinas.html)**: importe, porcentaje ajustable, número de personas, total y pago por persona. Importes en CUP.
@@ -49,6 +49,7 @@ portafolio/
 │   │   ├── archivo-latin-wght-normal.woff2
 │   │   └── fraunces-latin-full-normal.woff2
 │   ├── favicon.svg
+│   ├── retrato.webp
 │   ├── preview.png
 │   └── preview-dark.png
 ├── .nojekyll
