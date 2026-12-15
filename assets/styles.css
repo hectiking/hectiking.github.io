@@ -43,7 +43,7 @@
   --btn-hover-border: var(--photo-orange);
   --grid-line: rgba(16, 24, 32, 0.035);
   --header-bg: rgba(242, 244, 241, 0.88);
-  --hover-bg: rgba(31, 63, 209, 0.045);
+  --hover-bg: rgba(255, 87, 34, 0.05);
   --focus-bg: rgba(31, 63, 209, 0.04);
   --code-bg: rgba(16, 24, 32, 0.06);
   --panel-bg: #101820;
@@ -78,7 +78,7 @@
   --btn-hover-border: var(--photo-orange);
   --grid-line: rgba(237, 241, 236, 0.04);
   --header-bg: rgba(15, 21, 27, 0.88);
-  --hover-bg: rgba(127, 155, 255, 0.08);
+  --hover-bg: rgba(255, 87, 34, 0.1);
   --focus-bg: rgba(127, 155, 255, 0.08);
   --code-bg: rgba(237, 241, 236, 0.08);
   --panel-bg: #18222b;
@@ -142,7 +142,7 @@ a {
 }
 
 a:hover {
-  color: var(--cobalt);
+  color: var(--photo-orange);
 }
 
 button,
@@ -230,6 +230,10 @@ code {
 
 .brand span {
   color: var(--cobalt);
+}
+
+.brand:hover span {
+  color: var(--photo-orange);
 }
 
 .site-nav {
@@ -506,7 +510,7 @@ code {
 }
 
 .project-title:hover {
-  color: var(--cobalt);
+  color: var(--photo-orange);
 }
 
 .project-main p {
@@ -544,7 +548,7 @@ code {
 }
 
 .action-link:hover {
-  color: var(--cobalt);
+  color: var(--photo-orange);
 }
 
 .action-link-muted {
@@ -573,6 +577,10 @@ code {
 .contact-note a {
   color: var(--ink);
   font-weight: 600;
+}
+
+.contact-note a:hover {
+  color: var(--photo-orange);
 }
 
 .contact-form {
@@ -689,6 +697,10 @@ code {
   color: var(--ink);
   font-weight: 600;
   text-decoration: none;
+}
+
+.footer-inner a:hover {
+  color: var(--photo-orange);
 }
 
 /* Responsive */
