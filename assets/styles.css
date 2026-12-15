@@ -262,8 +262,9 @@ code {
   font-weight: 600;
 }
 
-/* Selector de apariencia */
+/* Botones del header */
 
+.back-button,
 .theme-toggle {
   display: inline-flex;
   flex-shrink: 0;
@@ -276,16 +277,19 @@ code {
   border-radius: 4px;
   color: var(--btn-text);
   background: var(--btn-bg);
+  text-decoration: none;
   transition:
     color 160ms var(--ease),
     background-color 160ms var(--ease);
 }
 
+.back-button:hover,
 .theme-toggle:hover {
   color: var(--btn-hover-text);
   background: var(--btn-hover-bg);
 }
 
+.back-button svg,
 .theme-toggle svg {
   width: 1.05rem;
   height: 1.05rem;
@@ -799,6 +803,7 @@ code {
 }
 
 @media (max-width: 47.99rem) {
+  .back-button,
   .theme-toggle {
     width: 2.1rem;
     height: 2.1rem;
