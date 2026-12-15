@@ -16,6 +16,8 @@ Portafolio personal estático con mi retrato, proyectos, dos ejercicios interact
 - **[Calculadora de propinas](https://hectiking.github.io/ejercicios/calculadora-propinas.html)**: importe, porcentaje ajustable, número de personas, total y pago por persona. Importes en CUP.
 - Botón único de apariencia en el header: negro con luna en tema claro y naranja con sol en oscuro. La elección se guarda y, sin elección previa, se respeta el tema del sistema.
 - Botones sólidos negros con hover naranja (`#ff5722`) y esquinas de 4 px, a juego con el retrato; en tema oscuro pasan a naranja.
+- Todos los botones de los ejercicios (filtros, presets y restablecer) comparten las esquinas de 4 px.
+- Las acciones que abren GitHub se llaman igual en todo el sitio: «Ver código».
 - Enlaces de navegación, proyectos, contacto y pie con hover naranja (`#ff5722`), también en tema oscuro.
 - Formulario de contacto conectado a Formspree, con validación nativa y estado de envío.
 - SEO básico: `robots.txt`, `sitemap.xml`, URLs canónicas y datos estructurados `Person`/`WebSite`.

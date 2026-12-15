@@ -130,6 +130,7 @@
 .filter-button {
   padding: 0.42rem 0.7rem;
   border: 1px solid var(--line);
+  border-radius: 4px;
   color: var(--ink-soft);
   background: transparent;
   font-size: 0.78rem;
@@ -265,6 +266,7 @@
   padding: 0.2rem 0;
   border: 0;
   border-bottom: 1px solid currentColor;
+  border-radius: 4px;
   color: var(--ink);
   background: transparent;
   font-size: 0.78rem;
@@ -422,6 +424,7 @@
   margin-top: 1.25rem;
   padding: 0.55rem 0.85rem;
   border: 1px solid var(--panel-border);
+  border-radius: 4px;
   color: var(--panel-text);
   background: transparent;
   font-size: 0.78rem;
