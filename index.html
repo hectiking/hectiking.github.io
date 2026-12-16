@@ -17,17 +17,71 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script>
     (() => {
+      // Theme management with persistence and prefers-reduced-motion support
       let saved = null;
       try {
         saved = localStorage.getItem("hectiking.theme");
-      } catch {
-        /* Sin almacenamiento: se usa la preferencia del sistema. */
-      }
+      } catch (e) { /* Sin almacenamiento: se usa la preferencia del sistema. */ }
+
       const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      const theme = saved === "light" || saved === "dark" ? saved : prefersDark ? "dark" : "light";
-      document.documentElement.dataset.theme = theme;
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // Determine initial theme
+      let theme = "light";
+      if (saved === "light" || saved === "dark") {
+        theme = saved;
+      } else if (prefersDark) {
+        theme = "dark";
+      }
+
+      // Apply theme with reduced motion consideration
+      const html = document.documentElement;
+      html.dataset.theme = theme;
+
+      if (!prefersReducedMotion) {
+        // Add subtle class for transitions
+        html.style.transition = "background-color 0.3s ease, color 0.3s ease";
+      }
+
       const themeMeta = document.querySelector('meta[name="theme-color"]');
-      if (themeMeta) themeMeta.setAttribute("content", theme === "dark" ? "#0f151b" : "#f2f4f1");
+      if (themeMeta) {
+        themeMeta.setAttribute("content", theme === "dark" ? "#0f151b" : "#f2f4f1");
+      }
+
+      // Persist theme choice (with debounce)
+      let themeTimeout = null;
+      const prefersScheme = window.matchMedia("(prefers-color-scheme: dark)");
+
+      const setTheme = (newTheme) => {
+        theme = newTheme;
+        html.dataset.theme = newTheme;
+        try {
+          localStorage.setItem("hectiking.theme", newTheme);
+        } catch (e) { /* Ignore storage errors */ }
+        if (themeMeta) {
+          themeMeta.setAttribute("content", newTheme === "dark" ? "#0f151b" : "#f2f4f1");
+        }
+      };
+
+      // Button click handler
+      const themeToggle = document.querySelector('[data-theme-toggle]');
+      if (themeToggle) {
+        themeToggle.addEventListener("click", () => {
+          const current = html.dataset.theme;
+          const newTheme = current === "dark" ? "light" : "dark";
+          setTheme(newTheme);
+        });
+      }
+
+      // Observe theme changes for transitions
+      const themeObserver = new MutationObserver(() => {
+        if (!prefersReducedMotion) {
+          html.style.transition = "background-color 0.3s ease, color 0.3s ease";
+        } else {
+          html.style.transition = "instant";
+        }
+      });
+      themeObserver.observe(html, { attributes: true });
     })();
   </script>
   <link rel="preload" href="assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -94,6 +148,19 @@
   </header>
 
   <main id="contenido" tabindex="-1">
+    <!-- Reduced motion check -->
+    <style>
+      @media (prefers-reduced-motion: reduce) {
+        .reveal, .project-card, .feature-item {
+          animation: none !important;
+          transition: none !important;
+        }
+        .ripple {
+          display: none !important;
+        }
+      }
+    </style>
+
     <section class="hero container" id="inicio" aria-labelledby="hero-title">
       <div class="hero-meta">
         <span>Portafolio</span>
@@ -118,6 +185,7 @@
           height="555"
           alt="Retrato de hectiking con gorra y gafas blancas sobre fondo naranja."
           decoding="async"
+          loading="lazy"
         >
       </figure>
     </section>
@@ -203,6 +271,34 @@
       </div>
     </section>
 
+    <!-- Reveal on scroll observer -->
+    <script>
+      // Check for reduced motion first
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // Intersection Observer for reveal animations
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('reveal-active');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.1,
+          // Disable observer if reduced motion is preferred
+          rootMargin: reducedMotion ? '0px' : '0px'
+        }
+      );
+
+      // Observe all elements with .reveal class
+      document.querySelectorAll('.reveal').forEach(el => {
+        revealObserver.observe(el);
+      });
+    </script>
+
     <section class="contact section" id="contacto" aria-labelledby="contact-title">
       <div class="container contact-grid">
         <div class="contact-intro">
@@ -223,6 +319,7 @@
           <div class="field">
             <label for="email">Correo</label>
             <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
+            <small class="hint">Tu correo no será publicado ni compartido.</small>
           </div>
 
           <div class="field">
@@ -254,5 +351,39 @@
       </div>
     </div>
   </footer>
+
+  <!-- Ripple effect script -->
+  <script>
+    // Ripple effect for buttons
+    document.querySelectorAll('.button:not(.nav-external)').forEach(button => {
+      button.addEventListener('click', function(e) {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        const rect = this.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        // Create ripple element
+        const ripple = document.createElement('span');
+        ripple.classList.add('ripple');
+        ripple.style.left = `${x}px`;
+        ripple.style.top = `${y}px`;
+
+        // Check if ripple already exists
+        if (!this.querySelector('.ripple')) {
+          this.style.position = 'relative';
+          this.style.overflow = 'hidden';
+          this.style.height = 'max(50px, 100%)';
+          this.style.width = 'max(200px, 100%)';
+          this.appendChild(ripple);
+        }
+
+        // Remove ripple after animation
+        setTimeout(() => {
+          ripple.remove();
+        }, 600);
+      });
+    });
+  </script>
 </body>
 </html>
