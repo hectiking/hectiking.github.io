@@ -908,3 +908,13 @@ code {
   outline: 2px solid var(--signal);
   outline-offset: 2px;
 }
+
+/* Botón "volver al inicio" del footer: mismo aspecto que el del header */
+footer.site-footer .back-button {
+  color: var(--btn-text);
+}
+
+footer.site-footer .back-button:hover {
+  color: var(--btn-hover-text);
+  background: var(--btn-hover-bg);
+}
