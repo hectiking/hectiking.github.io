@@ -72,10 +72,6 @@ tipForm.addEventListener("submit", (event) => {
   updateCalculation();
 });
 
-[billInput, tipInput, peopleInput].forEach((input) => {
-  input.addEventListener("input", updateCalculation);
-});
-
 peopleInput.addEventListener("blur", () => {
   peopleInput.value = String(normalizePeople(peopleInput.value));
   updateCalculation();
